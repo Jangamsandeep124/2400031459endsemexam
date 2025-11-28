@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Birthday Reminder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            margin-left: -125px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            font-size: 17px;
+            transform: translateX(-50%);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Birthday Reminder</h1>
+
+    <div id="toast"></div>
+
+    <script>
+        // List of students with their birthdays (YYYY-MM-DD)
+        const students = [
+            { name: "Alice", dob: "2005-11-28" },
+            { name: "Bob", dob: "2006-03-15" },
+            { name: "Charlie", dob: "2004-11-28" },
+        ];
+
+        // Function to check birthdays
+        function checkBirthdays() {
+            const today = new Date();
+            const todayMonth = today.getMonth() + 1; // Month is 0-indexed
+            const todayDate = today.getDate();
+
+            students.forEach(student => {
+                const [year, month, day] = student.dob.split('-').map(Number);
+                if (month === todayMonth && day === todayDate) {
+                    showToast(`🎉 Today is ${student.name}'s birthday!`);
+                }
+            });
+        }
+
+        // Function to show toast notification
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = "show";
+            setTimeout(() => {
